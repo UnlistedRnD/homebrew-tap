@@ -1,0 +1,27 @@
+# Takes the formula from the newest release of MCP Library Check, after a look at its proof of origin.
+name: update
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: update }
+jobs:
+  formula:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env: { GH_TOKEN: "${{ github.token }}", SOURCE: UnlistedRnD/mcplibrary-check }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the formula of the newest release
+        run: |
+          set -euo pipefail
+          tag="$(gh release view --repo "$SOURCE" --json tagName --jq .tagName)"
+          gh release download "$tag" --repo "$SOURCE" --pattern mcplibrary.rb --dir new
+          gh attestation verify new/mcplibrary.rb --repo "$SOURCE" --signer-workflow "$SOURCE/.github/workflows/release.yml"
+          mkdir -p Formula
+          mv new/mcplibrary.rb Formula/mcplibrary.rb
+          git add Formula/mcplibrary.rb
+          git diff --cached --quiet && exit 0
+          git -c user.name="Unlisted R&D" -c user.email="martin@unlistedrnd.com" commit -m "mcplibrary ${tag#v}"
+          git push
