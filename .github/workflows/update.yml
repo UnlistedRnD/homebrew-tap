@@ -18,7 +18,7 @@ jobs:
           set -euo pipefail
           tag="$(gh release view --repo "$SOURCE" --json tagName --jq .tagName)"
           gh release download "$tag" --repo "$SOURCE" --pattern mcplibrary.rb --dir new
-          gh attestation verify new/mcplibrary.rb --repo "$SOURCE" --signer-workflow "$SOURCE/.github/workflows/release.yml"
+          gh attestation verify new/mcplibrary.rb --repo "$SOURCE" --signer-workflow "$SOURCE/.github/workflows/release.yml" --source-ref "refs/tags/$tag"
           mkdir -p Formula
           mv new/mcplibrary.rb Formula/mcplibrary.rb
           git add Formula/mcplibrary.rb
