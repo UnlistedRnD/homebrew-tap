@@ -5,23 +5,23 @@ class Mcplibrary < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.1/mcplibrary_darwin_arm64.tar.gz"
-      sha256 "d2716f57a3dd6ab779b4b5b100d914d1787c5b33831d2e2f6f27bf9f2cde24f4"
+      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.2/mcplibrary_darwin_arm64.tar.gz"
+      sha256 "e791e566328dfb45ebbc6bc916b03a6b50274dfb024dc2f8f9a551ac6dc72682"
     end
     on_intel do
-      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.1/mcplibrary_darwin_amd64.tar.gz"
-      sha256 "92dd4e9e1cc4a837a9e24d5ca909d2a7f6305dd1ecdf00cfd3f5f71cbb86fa4e"
+      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.2/mcplibrary_darwin_amd64.tar.gz"
+      sha256 "dfc6d8039ef99baeaaff63e24f01aa4d33070df76e862256787e1c96f51d38a0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.1/mcplibrary_linux_arm64.tar.gz"
-      sha256 "7e265fa29b447b48731e11578189a7239e2748fc14bd3582c5446eca1e75b924"
+      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.2/mcplibrary_linux_arm64.tar.gz"
+      sha256 "40ea0c13f3916cd87510ecc09de3e9b8964b918f300fdee5e8830233c89812a1"
     end
     on_intel do
-      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.1/mcplibrary_linux_amd64.tar.gz"
-      sha256 "64e58593654e91c8832fbae3e29432276ff8b582f7a9b9e48f924ca6ded9184b"
+      url "https://github.com/UnlistedRnD/mcplibrary-check/releases/download/v1.0.2/mcplibrary_linux_amd64.tar.gz"
+      sha256 "9689b5db184850527a915f7d525e0801182836c7c5b6534f2a15374f303c777b"
     end
   end
 
